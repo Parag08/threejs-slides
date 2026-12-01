@@ -137,7 +137,7 @@ Read **[references/authoring.md](references/authoring.md)** before writing slide
 
 Decks must be served over HTTP (ES modules don't load from `file://`).
 
-**Option A, scripted (preferred):**
+**Option A, scripted (preferred; requires Node.js 20+):**
 ```bash
 (cd "<skill-dir>/scripts" && npm install && npx playwright install chromium)  # first time only
 node "<skill-dir>/scripts/qa.mjs" "<output-dir>"  # screenshots → <output-dir>/qa/, plus a report
