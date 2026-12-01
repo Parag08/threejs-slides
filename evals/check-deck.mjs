@@ -15,7 +15,7 @@
  *   - theme, journey and fonts are set and consistent
  *   - no placeholder text (lorem ipsum, "Slide 3", TODO, {{…}})
  *   - headlines stay short (≤ 12 words: the skill aims for 9)
- *   - --no-numbers: the brief gave no data, so no counters, stats or bar charts
+ *   - --no-numbers: the brief gave no data, so no counters, stats or data charts
  *   - --qa: runs scripts/qa.mjs (headless screenshots + layout checks); must pass
  *
  * Prints one line per check and a final JSON summary. Exit 0 = all passed.
@@ -82,7 +82,8 @@ const min = Number(opt('--min', 1)), max = Number(opt('--max', 999));
 check('slide count in range', sections.length >= min && sections.length <= max, `${sections.length} slides (want ${min}–${max === 999 ? '∞' : max})`);
 
 const runtimeScenes = fs.readFileSync(path.join(SKILL, 'assets/runtime/scenes.js'), 'utf8');
-const builtins = new Set([...runtimeScenes.matchAll(/^scenes\.([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]));
+const sceneDefinitions = [...runtimeScenes.matchAll(/^scenes\.([A-Za-z_$][\w$]*)\s*=\s*(?:[^\n]*\{\r?\n[\s\S]*?^};|[^\n]*)/gm)];
+const builtins = new Set(sceneDefinitions.map(([, name]) => name));
 const registered = [...html.matchAll(/registerScene\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]);
 const scenes = sections.map((s) => attr(s, 'data-scene'));
 const unknown = scenes.filter((s) => s && !builtins.has(s) && !registered.includes(s));
@@ -123,7 +124,10 @@ if (flag('--no-numbers')) {
   const hits = [];
   if (/data-count=/.test(body)) hits.push('data-count counters');
   if (/layout-stats/.test(body)) hits.push('stats layout');
-  if (scenes.includes('bars')) hits.push('bars chart');
+  const chartScenes = sceneDefinitions
+    .filter(([definition]) => /\b(?:chartKit|xyChart)\s*\(/.test(definition))
+    .map(([, name]) => name);
+  hits.push(...chartScenes.filter((scene) => scenes.includes(scene)).map((scene) => `${scene} chart`));
   const pct = visible.match(/\b\d[\d.,]*\s?(%|x\b|×|k\b|m\b|bn\b|million|billion)|[$€£₹]\s?\d/i);
   if (pct) hits.push(`"${pct[0]}" in slide text`);
   check('no invented numbers', !hits.length, hits.join(', '));
