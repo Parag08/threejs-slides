@@ -18,7 +18,7 @@
  *   decks with no acts. Saved to <out>/ghost-deck.md.
  * - --pdf: one page per slide from the screenshots.
  *
- * Needs Playwright:  cd <skill>/scripts && npm install   (installs playwright + chromium)
+ * First-time setup: cd <skill>/scripts && npm install && npx playwright install chromium
  * Exit code 1 when errors are found, so it can gate a build.
  */
 import http from 'node:http';

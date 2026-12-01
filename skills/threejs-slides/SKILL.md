@@ -139,8 +139,8 @@ Decks must be served over HTTP (ES modules don't load from `file://`).
 
 **Option A, scripted (preferred):**
 ```bash
-cd <skill-dir>/scripts && npm install          # first time only (Playwright + Chromium)
-node <skill-dir>/scripts/qa.mjs <output-dir>   # screenshots → <output-dir>/qa/, plus a report
+(cd "<skill-dir>/scripts" && npm install && npx playwright install chromium)  # first time only
+node "<skill-dir>/scripts/qa.mjs" "<output-dir>"  # screenshots → <output-dir>/qa/, plus a report
 ```
 The script screenshots every slide with all build steps shown, and flags elements outside the stage, overflowing boxes, overlapping text blocks, text under 20px, console errors and failed requests.
 
