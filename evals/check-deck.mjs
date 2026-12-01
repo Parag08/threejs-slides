@@ -28,7 +28,6 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(HERE, '../skills/threejs-slides');
-const SCENES = ['galaxy', 'morph', 'globe', 'terrain', 'orbit', 'bars', 'network', 'knot', 'blob', 'tunnel', 'cubes', 'timeline', 'none'];
 const THEMES = ['nebula', 'ember', 'aurora', 'paper', 'mono'];
 const JOURNEYS = ['drift', 'line', 'dive', 'spiral', 'still'];
 const THEME_FONT = { nebula: 'Bricolage', ember: 'Fraunces', aurora: 'Familjen', paper: 'Newsreader', mono: 'Archivo' };
@@ -82,9 +81,11 @@ const attr = (s, n) => { const m = s.attrs.match(new RegExp(`\\b${n}\\s*=\\s*(?:
 const min = Number(opt('--min', 1)), max = Number(opt('--max', 999));
 check('slide count in range', sections.length >= min && sections.length <= max, `${sections.length} slides (want ${min}–${max === 999 ? '∞' : max})`);
 
+const runtimeScenes = fs.readFileSync(path.join(SKILL, 'assets/runtime/scenes.js'), 'utf8');
+const builtins = new Set([...runtimeScenes.matchAll(/^scenes\.([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]));
 const registered = [...html.matchAll(/registerScene\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]);
 const scenes = sections.map((s) => attr(s, 'data-scene'));
-const unknown = scenes.filter((s) => s && !SCENES.includes(s) && !registered.includes(s));
+const unknown = scenes.filter((s) => s && !builtins.has(s) && !registered.includes(s));
 check('scenes are known', !unknown.length, unknown.length ? `unknown: ${[...new Set(unknown)].join(', ')}` : `${new Set(scenes.filter(Boolean)).size} distinct scenes`);
 
 const repeats = [];
