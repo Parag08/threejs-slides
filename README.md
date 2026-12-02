@@ -71,7 +71,7 @@ cd ~/.claude/skills/threejs-slides/scripts && npm install && npx playwright inst
 
 (For a plugin install the skill lives under `~/.claude/plugins/…/skills/threejs-slides/scripts`. Claude runs this for you the first time it needs it.)
 
-**Requirements:** Node 18+ for the scripts, and Python 3 or any static server to preview. Decks run in any modern browser with WebGL.
+**Requirements:** Node.js 20+ for Playwright QA, and Python 3 or any static server to preview. Decks run in any modern browser with WebGL.
 
 ## Usage
 
