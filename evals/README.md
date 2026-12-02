@@ -61,6 +61,8 @@ node evals/check-deck.mjs /private/tmp/e-XXXXXX --qa --min 7 --max 11 --theme em
 
 It also works on any deck folder, for example `node evals/check-deck.mjs examples/demo --qa`. Options: `--min/--max` slide count, `--theme`, `--journey`, `--no-numbers`, `--notes`, `--require-scene <name>`, `--qa`. It exits 1 if any check fails.
 
+Run the grader's regression tests with `node --test evals/check-deck.test.mjs`.
+
 ## Adding a case
 
 Copy a folder under `activation/` or `quality/`, and edit `case.yaml`: the prompt plus its graders. Quality prompts must ask for the deck in `./deck` and tell Claude to go ahead without questions, because eval runs are non-interactive. Results go to `evals/results/`, which git ignores.
