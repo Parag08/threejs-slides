@@ -120,7 +120,7 @@ html:not(.ts-ready) .deck > section { transition: none; }
    so every slide guarantees a dark (or light, on paper) patch behind its text:
    1. a halo hugging each glyph, 2. a soft gradient scrim behind the text area.
    Tune with --scrim on a slide (e.g. style="--scrim: 50%") or remove with .no-scrim. */
-.slide { --halo: color-mix(in srgb, var(--bg) 92%, transparent); --scrim: 78%; isolation: isolate; }
+.slide { --scrim: 78%; isolation: isolate; }
 .slide pre.code, .slide .card, .slide .chip { text-shadow: none; }
 .slide::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   --s: color-mix(in srgb, var(--bg) var(--scrim), transparent);
